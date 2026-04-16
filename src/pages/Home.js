@@ -1,31 +1,31 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import risoto from '../assets/risoto.jpg'
-import file from '../assets/fileaomolho.webp'
-import sobremessa from '../assets/sobremessaespecial.webp'
+import risoto from '../assets/risoto.jpg';
+import file from '../assets/fileaomolho.webp';
+import sobremessa from '../assets/sobremessaespecial.webp';
 
 const highlights = [
-  'Ingredientes selecionados',
-  'Ambiente sofisticado',
-  'Atendimento acolhedor',
+  'Ingredientes selecionados com atenção aos detalhes',
+  'Ambiente sofisticado para ocasiões especiais',
+  'Atendimento acolhedor e experiência memorável',
 ];
 
 const featured = [
   {
-    title: "Risoto da Casa",
-    text: "Cremoso, elegante e finalizado com toque autoral.",
-    image: risoto
+    title: 'Risoto da Casa',
+    text: 'Cremoso, elegante e finalizado com um toque autoral que valoriza cada ingrediente.',
+    image: risoto,
   },
   {
-    title: "Filé ao Molho Especial",
-    text: "Corte nobre com preparo preciso e apresentação refinada.",
-    image: file
+    title: 'Filé ao Molho Especial',
+    text: 'Corte nobre, preparo preciso e uma apresentação pensada para impressionar.',
+    image: file,
   },
   {
-    title: "Sobremesas Exclusivas",
-    text: "Encerramento perfeito para uma experiência memorável.",
-    image: sobremessa
-  }
+    title: 'Sobremesas Exclusivas',
+    text: 'Uma finalização delicada e marcante para encerrar a experiência com sofisticação.',
+    image: sobremessa,
+  },
 ];
 
 export default function Home() {
@@ -35,44 +35,60 @@ export default function Home() {
         <div className="hero-overlay" />
         <div className="hero-content container">
           <span className="kicker">Experiência gastronômica</span>
-          <h1>Sabor, elegância e presença em cada detalhe.</h1>
+          <h1>Uma experiência que começa no ambiente e permanece em cada sabor.</h1>
           <p>
-            Um modelo de site premium para restaurantes que querem transmitir mais valor,
-            destacar o cardápio e receber reservas com facilidade.
+            No Sabor Nobre, cada detalhe foi pensado para unir gastronomia, elegância
+            e presença em uma experiência completa, sofisticada e memorável.
           </p>
+
           <div className="hero-actions">
-            <NavLink to="/cardapio" className="btn btn-primary">Ver cardápio</NavLink>
-            <NavLink to="/reservas" className="btn btn-secondary">Reservar mesa</NavLink>
+            <NavLink to="/cardapio" className="btn btn-primary">
+              Ver cardápio
+            </NavLink>
+            <NavLink to="/reservas" className="btn btn-secondary">
+              Reservar mesa
+            </NavLink>
           </div>
         </div>
       </section>
 
       <section className="container section-grid intro-grid">
-        <div>
-          <span className="section-kicker">Por que esse modelo vende bem</span>
-          <h2>Mais que um site bonito: uma apresentação que valoriza o restaurante.</h2>
+        <div className="intro-content">
+          <span className="section-kicker">Sobre a experiência</span>
+          <h2>Mais do que servir pratos, criamos momentos que merecem ser lembrados.</h2>
           <p className="section-copy">
-            O objetivo desse projeto é mostrar como um restaurante pode unir imagem,
-            cardápio, galeria e reservas em uma estrutura completa, moderna e pronta para impressionar clientes.
+            O Sabor Nobre foi pensado para transmitir requinte, conforto e personalidade.
+            Um espaço onde gastronomia, atendimento e atmosfera se encontram para criar
+            uma experiência à altura de ocasiões especiais.
           </p>
         </div>
+
         <div className="stat-card">
           {highlights.map((item) => (
-            <div key={item} className="stat-line">✓ {item}</div>
+            <div key={item} className="stat-line">
+              <span className="stat-icon">•</span>
+              <span>{item}</span>
+            </div>
           ))}
         </div>
       </section>
 
       <section className="container section-block">
         <div className="section-header">
-          <span className="section-kicker">Destaques</span>
-          <h2>Pratos e experiências em evidência</h2>
+          <span className="section-kicker">Destaques da casa</span>
+          <h2>Pratos que reforçam a identidade e a sofisticação da experiência.</h2>
+          <p className="section-copy section-copy-narrow">
+            Seleções pensadas para valorizar ingredientes, apresentação e sensações à mesa.
+          </p>
         </div>
 
         <div className="card-grid three-cols">
           {featured.map((item) => (
             <article key={item.title} className="feature-card">
-<img src={item.image} alt={item.title} className="feature-image" />
+              <div className="feature-media">
+                <img src={item.image} alt={item.title} className="feature-image" />
+              </div>
+
               <div className="feature-body">
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
@@ -84,11 +100,18 @@ export default function Home() {
 
       <section className="cta-band">
         <div className="container cta-band-inner">
-          <div>
-            <span className="section-kicker">Reserva rápida</span>
-            <h2>Transforme visitantes em reservas com um site profissional.</h2>
+          <div className="cta-band-content">
+            <span className="section-kicker">Reservas</span>
+            <h2>Viva uma experiência pensada para impressionar em cada detalhe.</h2>
+            <p>
+              Faça sua reserva e descubra um ambiente criado para transformar encontros,
+              celebrações e momentos especiais em algo memorável.
+            </p>
           </div>
-          <NavLink to="/reservas" className="btn btn-primary">Quero esse modelo</NavLink>
+
+          <NavLink to="/reservas" className="btn btn-primary">
+            Reservar agora
+          </NavLink>
         </div>
       </section>
     </>

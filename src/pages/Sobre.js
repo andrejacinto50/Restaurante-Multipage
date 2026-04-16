@@ -5,37 +5,48 @@ export default function Sobre() {
     <section className="container page-section">
       <div className="page-header">
         <span className="section-kicker">Sobre o restaurante</span>
-        <h1>História, conceito e identidade em uma página própria.</h1>
+        <h1>Uma proposta gastronômica construída para unir sabor, ambiente e presença.</h1>
+        <p>
+          No Sabor Nobre, cada detalhe foi pensado para criar uma experiência que vai além do prato,
+          valorizando o momento, a atmosfera e a conexão entre gastronomia e memória.
+        </p>
       </div>
 
       <div className="section-grid about-layout">
         <div className="about-copy">
           <p>
-            O Sabor Nobre é um projeto demonstrativo pensado para mostrar como um restaurante
-            pode transmitir sofisticação, confiança e desejo por meio de um site bem construído.
+            O Sabor Nobre nasce da ideia de que uma boa experiência à mesa começa antes mesmo do
+            primeiro pedido. Ela está no ambiente, no cuidado com a apresentação, na escolha dos
+            ingredientes e na forma como cada encontro é vivido.
           </p>
+
           <p>
-            Aqui, o foco não é apenas exibir informações, mas criar uma apresentação que valoriza
-            a marca, fortalece a experiência e facilita o contato com o cliente.
+            Com uma proposta sofisticada e acolhedora, o restaurante combina estética, sabor e
+            atendimento para transformar almoços, jantares e ocasiões especiais em momentos mais
+            marcantes e memoráveis.
           </p>
+
           <p>
-            Esse tipo de estrutura ajuda o restaurante a parecer mais organizado, mais profissional
-            e muito mais preparado para receber reservas e novos visitantes.
+            Cada espaço, cada prato e cada detalhe da identidade foram pensados para transmitir
+            elegância, personalidade e uma sensação de exclusividade que valoriza a experiência do
+            início ao fim.
           </p>
         </div>
 
         <div className="about-panel">
           <div className="about-highlight">
-            <strong>Ambiente elegante</strong>
-            <span>Visual premium e acolhedor</span>
+            <strong>Ambiente sofisticado</strong>
+            <span>Uma atmosfera elegante e acolhedora para ocasiões especiais.</span>
           </div>
+
           <div className="about-highlight">
-            <strong>Atendimento memorável</strong>
-            <span>Foco em experiência e retorno</span>
+            <strong>Gastronomia autoral</strong>
+            <span>Pratos pensados para equilibrar apresentação, sabor e identidade.</span>
           </div>
+
           <div className="about-highlight">
-            <strong>Presença digital forte</strong>
-            <span>Marca valorizada desde o primeiro clique</span>
+            <strong>Atendimento atencioso</strong>
+            <span>Uma experiência conduzida com cuidado em cada etapa do serviço.</span>
           </div>
         </div>
       </div>
