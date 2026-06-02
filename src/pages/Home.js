@@ -32,25 +32,62 @@ export default function Home() {
   return (
     <>
       <section className="hero hero-restaurant">
-        <div className="hero-overlay" />
-        <div className="hero-content container">
-          <span className="kicker">Experiência gastronômica</span>
-          <h1>Uma experiência que começa no ambiente e permanece em cada sabor.</h1>
-          <p>
-            No Sabor Nobre, cada detalhe foi pensado para unir gastronomia, elegância
-            e presença em uma experiência completa, sofisticada e memorável.
-          </p>
+  <div className="hero-overlay" />
 
-          <div className="hero-actions">
-            <NavLink to="/cardapio" className="btn btn-primary">
-              Ver cardápio
-            </NavLink>
-            <NavLink to="/reservas" className="btn btn-secondary">
-              Reservar mesa
-            </NavLink>
-          </div>
-        </div>
-      </section>
+ <div className="hero-food-showcase" aria-hidden="true">
+  
+  <div className="food-glow"></div>
+
+  <div className="food-image-card">
+    <img
+      src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+      alt=""
+    />
+  </div>
+
+  <div className="food-badge badge-top">
+    <strong>4.9 ★</strong>
+    <span>Avaliação dos clientes</span>
+  </div>
+
+  <div className="food-badge badge-bottom">
+    <strong>Chef Especial</strong>
+    <span>Prato mais pedido</span>
+  </div>
+</div>
+
+  <div className="hero-content container">
+    <span className="kicker">
+      Experiência gastronômica
+    </span>
+
+    <h1>
+      Uma experiência que começa no ambiente e permanece em cada sabor.
+    </h1>
+
+    <p>
+      No Sabor Nobre, cada detalhe foi pensado para unir gastronomia,
+      elegância e presença em uma experiência completa, sofisticada
+      e memorável.
+    </p>
+
+    <div className="hero-actions">
+      <NavLink
+        to="/cardapio"
+        className="btn btn-primary"
+      >
+        Ver cardápio
+      </NavLink>
+
+      <NavLink
+        to="/reservas"
+        className="btn btn-secondary"
+      >
+        Reservar mesa
+      </NavLink>
+    </div>
+  </div>
+</section>
 
       <section className="container section-grid intro-grid">
         <div className="intro-content">

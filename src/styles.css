@@ -1198,3 +1198,1311 @@ select {
     min-height: 230px;
   }
 }
+
+/* =========================
+   RESTAURANTE PREMIUM UPGRADE
+========================= */
+
+:root {
+  --wine: #4a1710;
+  --fire: #b96b21;
+  --cream: #fff3d6;
+}
+
+/* FUNDO COM TEXTURA PREMIUM */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(212,175,55,0.16), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(185,107,33,0.14), transparent 30%),
+    radial-gradient(circle at 50% 92%, rgba(74,23,16,0.28), transparent 36%);
+  animation: restaurantGlow 9s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
+}
+
+@keyframes restaurantGlow {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* NAVBAR MAIS LUXO */
+.navbar {
+  box-shadow: 0 18px 55px rgba(0,0,0,0.34);
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.12), transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.brand-mark {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 20%, #fff1b8, transparent 28%),
+    linear-gradient(135deg, #7b5311, #f0c94e 48%, #9b6915);
+  animation: brandBreath 3s ease-in-out infinite;
+}
+
+@keyframes brandBreath {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(212,175,55,0.22);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(212,175,55,0.42);
+    transform: scale(1.05);
+  }
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  text-shadow: 0 0 18px rgba(212,175,55,0.35);
+}
+
+/* HERO CINEMATOGRÁFICO */
+.hero-restaurant {
+  position: relative;
+  background:
+    radial-gradient(circle at 82% 28%, rgba(212,175,55,0.28), transparent 24%),
+    radial-gradient(circle at 72% 70%, rgba(185,107,33,0.18), transparent 28%),
+    linear-gradient(115deg, rgba(0,0,0,0.9), rgba(0,0,0,0.48)),
+    linear-gradient(135deg, #120d0a 0%, #30170d 50%, #090909 100%);
+}
+
+.hero-restaurant::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.08) 42%, transparent 58%),
+    radial-gradient(circle at 80% 35%, rgba(212,175,55,0.18), transparent 32%);
+  animation: heroChefLight 7s ease-in-out infinite alternate;
+}
+
+.hero-restaurant::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  top: 14%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(212,175,55,0.22), transparent 62%);
+  filter: blur(18px);
+  animation: plateFloat 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes heroChefLight {
+  from {
+    transform: translateX(-50px);
+    opacity: 0.45;
+  }
+  to {
+    transform: translateX(50px);
+    opacity: 1;
+  }
+}
+
+@keyframes plateFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-22px) scale(1.06);
+  }
+}
+
+.hero h1 {
+  background: linear-gradient(180deg, #fffdf5 0%, #ffe2a3 45%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 18px 35px rgba(0,0,0,0.65));
+  animation: titleLuxury 1s ease both;
+}
+
+@keyframes titleLuxury {
+  from {
+    opacity: 0;
+    transform: translateY(38px) scale(0.96);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero p,
+.hero-actions,
+.kicker {
+  animation: fadeRestaurant 0.9s ease both;
+}
+
+.hero p { animation-delay: 0.15s; }
+.hero-actions { animation-delay: 0.28s; }
+
+@keyframes fadeRestaurant {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kicker,
+.section-kicker {
+  position: relative;
+  padding-left: 42px;
+}
+
+.kicker::before,
+.section-kicker::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* BOTÕES MAIS FORTES */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary {
+  background:
+    radial-gradient(circle at 30% 20%, #fff3bd, transparent 28%),
+    linear-gradient(135deg, #f3d15c, #d4af37 46%, #986a16);
+  box-shadow:
+    0 18px 42px rgba(212,175,55,0.28),
+    inset 0 1px 0 rgba(255,255,255,0.55);
+}
+
+.btn-primary::before,
+.btn-secondary::before,
+.whatsapp-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.46), transparent);
+  transform: translateX(-120%);
+  transition: 0.65s ease;
+  z-index: -1;
+}
+
+.btn-primary:hover::before,
+.btn-secondary:hover::before,
+.whatsapp-float:hover::before {
+  transform: translateX(120%);
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.035);
+}
+
+.btn-secondary {
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* CARDS COM EFEITO DE RESTAURANTE LUXO */
+.stat-card,
+.feature-card,
+.menu-card,
+.about-panel,
+.reservation-card,
+.map-card,
+.cta-band-inner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(212,175,55,0.13), transparent 32%),
+    linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012)),
+    #111;
+  border: 1px solid rgba(212,175,55,0.14);
+  box-shadow:
+    0 28px 80px rgba(0,0,0,0.44),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: 0.45s cubic-bezier(.2,.8,.2,1);
+}
+
+.stat-card::before,
+.feature-card::before,
+.menu-card::before,
+.about-panel::before,
+.reservation-card::before,
+.map-card::before,
+.cta-band-inner::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, transparent, rgba(212,175,55,0.55), rgba(255,255,255,0.22), transparent);
+  opacity: 0;
+  transition: 0.4s ease;
+  pointer-events: none;
+}
+
+.stat-card::after,
+.feature-card::after,
+.menu-card::after,
+.about-panel::after,
+.reservation-card::after,
+.map-card::after,
+.cta-band-inner::after {
+  content: '';
+  position: absolute;
+  top: -70%;
+  left: -45%;
+  width: 44%;
+  height: 240%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), rgba(212,175,55,0.18), transparent);
+  transform: rotate(18deg) translateX(-180%);
+  transition: 0.8s ease;
+  pointer-events: none;
+}
+
+.stat-card:hover,
+.feature-card:hover,
+.menu-card:hover,
+.about-panel:hover,
+.reservation-card:hover,
+.map-card:hover,
+.cta-band-inner:hover {
+  transform: translateY(-12px) scale(1.018);
+  border-color: rgba(212,175,55,0.34);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.58),
+    0 0 55px rgba(212,175,55,0.11),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.stat-card:hover::before,
+.feature-card:hover::before,
+.menu-card:hover::before,
+.about-panel:hover::before,
+.reservation-card:hover::before,
+.map-card:hover::before,
+.cta-band-inner:hover::before {
+  opacity: 0.55;
+}
+
+.stat-card:hover::after,
+.feature-card:hover::after,
+.menu-card:hover::after,
+.about-panel:hover::after,
+.reservation-card:hover::after,
+.map-card:hover::after,
+.cta-band-inner:hover::after {
+  transform: rotate(18deg) translateX(360%);
+}
+
+/* IMAGENS DE COMIDA MAIS APETITOSAS */
+.feature-media,
+.gallery-card {
+  position: relative;
+}
+
+.feature-media::after,
+.gallery-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 40%, transparent 35%, rgba(0,0,0,0.32)),
+    linear-gradient(180deg, transparent 44%, rgba(0,0,0,0.62));
+  opacity: 0;
+  transition: 0.38s ease;
+  pointer-events: none;
+}
+
+.feature-card:hover .feature-media::after,
+.gallery-card:hover::before {
+  opacity: 1;
+}
+
+.feature-image,
+.gallery-image {
+  transition:
+    transform 0.65s cubic-bezier(.2,.8,.2,1),
+    filter 0.45s ease;
+}
+
+.feature-card:hover .feature-image,
+.gallery-card:hover .gallery-image {
+  transform: scale(1.12) rotate(1deg);
+  filter: contrast(1.08) saturate(1.18) brightness(0.92);
+}
+
+/* CARDÁPIO DIFERENTE */
+.menu-card h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.menu-card h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.menu-item-row {
+  position: relative;
+  padding: 14px 0 18px;
+  transition: 0.3s ease;
+}
+
+.menu-item-row::before {
+  content: '';
+  position: absolute;
+  inset: 4px -10px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(212,175,55,0.08), transparent);
+  opacity: 0;
+  transition: 0.3s ease;
+  pointer-events: none;
+}
+
+.menu-item-row:hover {
+  transform: translateX(8px);
+}
+
+.menu-item-row:hover::before {
+  opacity: 1;
+}
+
+.menu-item-row h3 {
+  transition: 0.25s ease;
+}
+
+.menu-item-row:hover h3 {
+  color: var(--cream);
+}
+
+.menu-item-row span {
+  position: relative;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(212,175,55,0.1);
+  border: 1px solid rgba(212,175,55,0.18);
+  box-shadow: 0 0 22px rgba(212,175,55,0.08);
+}
+
+/* GALERIA IMPACTANTE */
+.gallery-card {
+  transition:
+    transform 0.45s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.gallery-card::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255,224,148,0.48);
+  border-radius: 16px;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: 0.38s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gallery-card:hover {
+  transform: translateY(-16px) scale(1.035);
+  border-color: rgba(212,175,55,0.38);
+  box-shadow:
+    0 38px 90px rgba(0,0,0,0.56),
+    0 0 48px rgba(212,175,55,0.12);
+}
+
+.gallery-card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-overlay {
+  transform: translateY(10px);
+  opacity: 0.9;
+  transition: 0.35s ease;
+}
+
+.gallery-card:hover .gallery-overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ABOUT HIGHLIGHTS */
+.about-highlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-highlight::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  opacity: 0.7;
+}
+
+.about-highlight:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+/* MAPA */
+.map-placeholder {
+  position: relative;
+  overflow: hidden;
+}
+
+.map-placeholder::before {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(212,175,55,0.18);
+  filter: blur(32px);
+  animation: mapPulse 3s ease-in-out infinite;
+}
+
+@keyframes mapPulse {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+/* CTA FINAL */
+.cta-band-inner {
+  background:
+    radial-gradient(circle at right top, rgba(212,175,55,0.22), transparent 30%),
+    radial-gradient(circle at left bottom, rgba(185,107,33,0.16), transparent 30%),
+    linear-gradient(135deg, #17100c, #1c1c1c);
+}
+
+.cta-band h2 {
+  background: linear-gradient(180deg, #fffdf5, #ffe3a6, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* WHATSAPP */
+.whatsapp-float {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 20%, #9fffc4, transparent 30%),
+    linear-gradient(180deg, #3fea82, #25d366);
+  box-shadow:
+    0 18px 44px rgba(37,211,102,0.26),
+    0 8px 22px rgba(0,0,0,0.28);
+  animation: whatsFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes whatsFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.04);
+  }
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+.section-header,
+.page-header,
+.section-grid,
+.feature-card,
+.menu-card,
+.gallery-card,
+.reservation-card,
+.map-card,
+.about-panel,
+.stat-card,
+.cta-band-inner {
+  animation: enterPremium 0.85s ease both;
+}
+
+@keyframes enterPremium {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* MOBILE SEM ULTRAPASSAR */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .hero-restaurant::after {
+    width: 280px;
+    height: 280px;
+    right: -150px;
+    opacity: 0.6;
+  }
+
+  .container,
+  .footer-grid,
+  .footer-copy {
+    width: calc(100% - 24px);
+    max-width: 100%;
+  }
+
+  .navbar,
+  .hero,
+  .page-section,
+  .section-block,
+  .section-grid,
+  .footer,
+  .cta-band {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .nav {
+    left: 0;
+    right: 0;
+  }
+
+  .nav-links {
+    max-width: 100%;
+  }
+
+  .hero h1,
+  .page-header h1,
+  .section-header h2,
+  .intro-grid h2,
+  .cta-band h2 {
+    overflow-wrap: break-word;
+  }
+
+  .stat-card:hover,
+  .feature-card:hover,
+  .menu-card:hover,
+  .about-panel:hover,
+  .reservation-card:hover,
+  .map-card:hover,
+  .cta-band-inner:hover,
+  .gallery-card:hover {
+    transform: translateY(-6px) scale(1.01);
+  }
+
+  .menu-item-row:hover {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .container,
+  .footer-grid,
+  .footer-copy {
+    width: calc(100% - 20px);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 10vw, 2.8rem);
+  }
+
+  .hero p {
+    font-size: 0.96rem;
+  }
+
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .feature-card,
+  .menu-card,
+  .reservation-card,
+  .map-card,
+  .stat-card,
+  .about-panel,
+  .cta-band-inner {
+    border-radius: 20px;
+  }
+
+  .whatsapp-float {
+    right: 12px;
+    bottom: 12px;
+    padding: 11px 15px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================
+   HERO FOOD SHOWCASE PREMIUM
+========================= */
+
+.hero-food-showcase {
+  position: absolute;
+  right: 7%;
+  top: 50%;
+  width: 430px;
+  height: 500px;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.food-glow {
+  position: absolute;
+  inset: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.35), transparent 62%);
+  filter: blur(28px);
+  animation: foodGlow 4s ease-in-out infinite;
+}
+
+.food-image-card {
+  position: absolute;
+  inset: 54px 20px 38px;
+  border-radius: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow:
+    0 38px 90px rgba(0, 0, 0, 0.58),
+    0 0 60px rgba(212, 175, 55, 0.16);
+  transform: rotate(3deg);
+  animation: foodFloat 4.2s ease-in-out infinite;
+}
+
+.food-image-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.62)),
+    radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.35));
+}
+
+.food-image-card::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  z-index: 3;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 230, 170, 0.42);
+}
+
+.food-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  filter: saturate(1.15) contrast(1.08);
+}
+
+.food-badge {
+  position: absolute;
+  z-index: 5;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: rgba(12, 12, 12, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.42),
+    0 0 35px rgba(212, 175, 55, 0.12);
+  animation: badgeFloat 3.5s ease-in-out infinite;
+}
+
+.food-badge strong {
+  display: block;
+  color: #ffe8a8;
+  font-size: 0.96rem;
+  margin-bottom: 3px;
+}
+
+.food-badge span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.badge-top {
+  top: 86px;
+  right: -4px;
+}
+
+.badge-bottom {
+  left: -14px;
+  bottom: 92px;
+  animation-delay: 0.7s;
+}
+
+@keyframes foodFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(1deg);
+  }
+}
+
+@keyframes foodGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-food-showcase {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: min(360px, 100%);
+    height: 430px;
+    margin: 30px auto 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-food-showcase {
+    height: 370px;
+  }
+
+  .food-image-card {
+    inset: 42px 16px 36px;
+    border-radius: 26px;
+  }
+
+  .food-badge {
+    padding: 11px 14px;
+    border-radius: 16px;
+  }
+
+  .food-badge strong {
+    font-size: 0.82rem;
+  }
+
+  .food-badge span {
+    font-size: 0.68rem;
+  }
+
+  .badge-top {
+    right: 4px;
+  }
+
+  .badge-bottom {
+    left: 4px;
+    bottom: 72px;
+  }
+}
+
+/* =========================
+   HERO FOOD MOTION LIMPO
+========================= */
+
+.hero-food-showcase::before,
+.hero-food-showcase::after {
+  display: none !important;
+}
+
+.food-spark {
+  display: none !important;
+}
+
+.food-image-card {
+  animation: foodCardMoveClean 4.5s ease-in-out infinite !important;
+  transform-origin: center;
+}
+
+.food-image-card img {
+  animation: foodImageZoomClean 7s ease-in-out infinite !important;
+}
+
+.food-glow {
+  animation: foodGlowClean 4s ease-in-out infinite !important;
+}
+
+.food-badge {
+  animation: foodBadgeMoveClean 3.4s ease-in-out infinite !important;
+}
+
+.badge-bottom {
+  animation-delay: 0.7s !important;
+}
+
+@keyframes foodCardMoveClean {
+  0%, 100% {
+    transform: translateY(0) rotate(3deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(0deg) scale(1.025);
+  }
+}
+
+@keyframes foodImageZoomClean {
+  0%, 100% {
+    transform: scale(1.08);
+  }
+
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes foodGlowClean {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes foodBadgeMoveClean {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-12px) scale(1.04);
+  }
+}
+
+/* =========================
+   MOBILE PREMIUM FINAL
+========================= */
+
+@media (max-width: 900px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-bottom: 32px;
+  }
+
+  .hero-content {
+    padding: 70px 0 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 10vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  .hero p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+  }
+
+  .hero-food-showcase {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: min(390px, 100%);
+    height: 420px;
+    margin: 16px auto 0;
+    transform: none;
+  }
+
+  .food-image-card {
+    inset: 40px 18px 42px;
+    border-radius: 30px;
+  }
+
+  .badge-top {
+    top: 56px;
+    right: 4px;
+  }
+
+  .badge-bottom {
+    left: 4px;
+    bottom: 72px;
+  }
+
+  .food-badge {
+    max-width: 170px;
+    padding: 12px 14px;
+  }
+
+  .food-badge strong {
+    font-size: 0.86rem;
+  }
+
+  .food-badge span {
+    font-size: 0.68rem;
+  }
+
+  .navbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .nav-links {
+    border-color: rgba(212, 175, 55, 0.16);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.56),
+      0 0 38px rgba(212, 175, 55, 0.08);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 22px);
+  }
+
+  .hero-content {
+    padding-top: 62px;
+  }
+
+  .kicker {
+    font-size: 0.66rem;
+    letter-spacing: 0.13em;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 11.5vw, 3.15rem);
+  }
+
+  .hero p {
+    font-size: 0.94rem;
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-food-showcase {
+    width: 100%;
+    height: 360px;
+    margin-top: 10px;
+  }
+
+  .food-image-card {
+    inset: 34px 12px 34px;
+    border-radius: 26px;
+    transform: rotate(0deg);
+  }
+
+  .food-image-card::after {
+    inset: 12px;
+    border-radius: 19px;
+  }
+
+  .badge-top {
+    top: 42px;
+    right: 0;
+  }
+
+  .badge-bottom {
+    left: 0;
+    bottom: 54px;
+  }
+
+  .food-badge {
+    max-width: 150px;
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  .food-badge strong {
+    font-size: 0.8rem;
+  }
+
+  .food-badge span {
+    font-size: 0.64rem;
+  }
+
+  .whatsapp-float {
+    right: 10px;
+    bottom: 10px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: clamp(1.9rem, 12vw, 2.55rem);
+  }
+
+  .hero-food-showcase {
+    height: 320px;
+  }
+
+  .food-image-card {
+    inset: 28px 8px 32px;
+  }
+
+  .food-badge {
+    max-width: 138px;
+  }
+}
+
+/* =========================
+   FIX MOBILE HERO + MENU
+========================= */
+
+@media (max-width: 900px) {
+  .navbar {
+    overflow: visible !important;
+    z-index: 9999 !important;
+  }
+
+  .navbar-inner {
+    overflow: visible !important;
+  }
+
+  .nav {
+    overflow: visible !important;
+    z-index: 99999 !important;
+  }
+
+  .nav.open {
+    display: block !important;
+  }
+
+  .nav-links {
+    position: relative;
+    z-index: 99999;
+  }
+
+  .hero {
+    display: block !important;
+    min-height: auto !important;
+    padding: 0 0 46px !important;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 58px 0 20px !important;
+    display: block !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.15rem, 11vw, 3.2rem) !important;
+    line-height: 1.02 !important;
+    max-width: 100% !important;
+    margin-bottom: 18px;
+  }
+
+  .hero p {
+    max-width: 100% !important;
+    font-size: 0.94rem !important;
+    line-height: 1.7 !important;
+  }
+
+  .hero-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100%;
+  }
+
+  .hero-food-showcase {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    height: 340px !important;
+    margin: 10px auto 0 !important;
+    z-index: 2;
+  }
+
+  .food-image-card {
+    inset: 32px 12px 32px !important;
+    border-radius: 26px !important;
+    transform: none !important;
+  }
+
+  .food-image-card {
+    animation: foodMobileFloat 4s ease-in-out infinite !important;
+  }
+
+  .food-image-card img {
+    animation: foodImageZoomClean 7s ease-in-out infinite !important;
+  }
+
+  .badge-top {
+    top: 44px !important;
+    right: 6px !important;
+  }
+
+  .badge-bottom {
+    left: 6px !important;
+    bottom: 54px !important;
+  }
+
+  .food-badge {
+    padding: 10px 12px !important;
+    border-radius: 15px !important;
+    max-width: 145px !important;
+  }
+
+  .food-badge strong {
+    font-size: 0.76rem !important;
+  }
+
+  .food-badge span {
+    font-size: 0.6rem !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-content {
+    padding-top: 46px !important;
+  }
+
+  .kicker {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.12em !important;
+    margin-bottom: 12px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.95rem, 11.5vw, 2.65rem) !important;
+  }
+
+  .hero-food-showcase {
+    height: 300px !important;
+    max-width: 310px !important;
+  }
+
+  .food-image-card {
+    inset: 26px 8px 28px !important;
+  }
+
+  .whatsapp-float {
+    z-index: 9999 !important;
+  }
+}
+
+@keyframes foodMobileFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
